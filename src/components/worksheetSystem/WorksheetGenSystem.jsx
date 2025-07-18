@@ -91,14 +91,16 @@ ${fallbackExamples}
 
   // ✅ Gemini API fetch
 const generateWorksheetFromGemini = async (prompt) => {
-  const res = await fetch("https://lastp.onrender.com/backend/generate-worksheet", {
+  const res = await fetch("https://lastp.onrender.com/generate-worksheet", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ prompt }),
   });
+
   const data = await res.json();
   return data.result;
 };
+
 
 
 const handleGenerate = async () => {
