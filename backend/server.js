@@ -25,6 +25,11 @@ app.post("/generate-worksheet", async (req, res) => {
   }
 });
 
+// ✅ Add this route for Render's root URL
+app.get("/", (req, res) => {
+  res.send("✅ Gemini API Backend is running!");
+});
+
 app.listen(PORT, () => {
   console.log(`✅ Gemini backend running at http://localhost:${PORT}`);
 });

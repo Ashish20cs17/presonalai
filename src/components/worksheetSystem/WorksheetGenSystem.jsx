@@ -91,7 +91,7 @@ ${fallbackExamples}
 
   // ✅ Gemini API fetch
 const generateWorksheetFromGemini = async (prompt) => {
-  const res = await fetch("https://one5-july.onrender.com/generate-worksheet", {
+  const res = await fetch("https://lastp.onrender.com/backend/generate-worksheet", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ prompt }),
