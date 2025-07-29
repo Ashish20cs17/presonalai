@@ -321,7 +321,7 @@ let questionData = {
 // Save the same question 100 times to Firebase
 // Save the same question 100 times to Firebase
 console.log("uploadQuestion: Saving 100 duplicates...");
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 30000; i++) {
   const questionsRef = ref(database, "questions");
   const newRef = push(questionsRef);
   await set(newRef, {
