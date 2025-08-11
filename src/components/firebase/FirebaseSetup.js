@@ -9,15 +9,17 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage"; // Added storage module
 
 // Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBpRHSVSqeFGW-nU8TXsR7u0Rcvwlut-0I",
-  authDomain: "practicetime-182c4.firebaseapp.com",
-  databaseURL: "https://practicetime-182c4-default-rtdb.firebaseio.com",
-  projectId: "practicetime-182c4",
-  storageBucket: "practicetime-182c4.appspot.com",
-  messagingSenderId: "500977746147",
-  appId: "1:500977746147:web:74fc2e3fce84c518c2c5d6",
-  measurementId: "G-KDGDE38D3L"
+  apiKey: "AIzaSyC1gkRftGXq1LaVXvzzw1lf6homgrEmqE4",
+  authDomain: "practicetime-database.firebaseapp.com",
+   databaseURL: "https://practicetime-database-default-rtdb.firebaseio.com",
+  projectId: "practicetime-database",
+ storageBucket: "practicetime-database.appspot.com",
+
+  messagingSenderId: "478863406169",
+  appId: "1:478863406169:web:d4f66c9937305d72516d48",
+  measurementId: "G-PS6HW1667S"
 };
 
 // Initialize Firebase

@@ -88,14 +88,17 @@ ${fallbackExamples}
 
     return latest;
   };
-
-  // ✅ Gemini API fetch
+// ✅ Gemini API fetch
 const generateWorksheetFromGemini = async (prompt) => {
-  const res = await fetch("https://lastp.onrender.com/generate-worksheet", {
+  const res = await fetch("https://practicetimepersonal.onrender.com/generate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ prompt }),
   });
+
+  if (!res.ok) {
+    throw new Error(`Failed to generate worksheet: ${res.status} ${res.statusText}`);
+  }
 
   const data = await res.json();
   return data.result;

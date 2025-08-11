@@ -21,6 +21,21 @@ const Login = () => {
     }
 }, [navigate]);
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setError(null);
@@ -32,6 +47,12 @@ const Login = () => {
         uid: user.uid,
         email: user.email,})
       )
+
+
+
+
+
+       localStorage.setItem("username", user.email);
       navigate("/home");
     } catch (error) {
       console.error("Login failed:", error.message);

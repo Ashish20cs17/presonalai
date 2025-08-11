@@ -38,6 +38,16 @@ const [bulkError, setBulkError] = useState(null);
 const [uploadProgress, setUploadProgress] = useState(0);
 const [uploaderName, setUploaderName] = useState(localStorage.getItem("username") || "");
 
+useEffect(() => {
+  if (!localStorage.getItem("username")) {
+    const name = prompt("Enter your name:");
+    if (name) {
+      localStorage.setItem("username", name);
+      setUploaderName(name);
+    }
+  }
+}, []);
+
 
 
   const config = {
@@ -124,8 +134,8 @@ const handleExcelUpload = async (e) => {
       const jsonData = XLSX.utils.sheet_to_json(worksheet);
 
  for (const row of jsonData) {
-  const topicRaw = row.Topic || "";                         // ✅ Move here
-  const gradeRaw = String(row.Grade || "").toUpperCase();   // ✅ Move here
+  const topicRaw = row.Topic || "";                         
+  const gradeRaw = String(row.Grade || "").toUpperCase();   
 
   const topicCode = topicRaw.includes(".")
     ? topicRaw.split(".")[0]
@@ -243,7 +253,7 @@ const handleExcelUpload = async (e) => {
 
 const uploadQuestion = async () => {
   console.log("uploadQuestion: Starting upload process");
-  const uploader = uploaderName || "";
+  const uploader = uploaderName || "Anonymous";
 
 
   if (!question && !questionImageUrl) {
@@ -318,19 +328,8 @@ let questionData = {
       }
 
       // Save the question
-// Save the same question 100 times to Firebase
-// Save the same question 100 times to Firebase
-console.log("uploadQuestion: Saving 100 duplicates...");
-for (let i = 0; i < 30000; i++) {
-  const questionsRef = ref(database, "questions");
-  const newRef = push(questionsRef);
-  await set(newRef, {
-    ...questionData,
-    duplicateIndex: i + 1, // optional to identify copies
-  });
-}
-
-
+      console.log("uploadQuestion: Saving question data:", questionData);
+      await set(newQuestionRef, questionData);
       console.log("uploadQuestion: Question saved successfully");
 
       // Reset form

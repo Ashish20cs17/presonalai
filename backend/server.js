@@ -1,35 +1,43 @@
+// backend/server.js
 const express = require("express");
 const cors = require("cors");
-const bodyParser = require("body-parser");
-const { generateWithFlash } = require("./geminiFlashService");
+require("dotenv").config();
 
 const app = express();
-const PORT = 5000;
 
+// Middleware
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-app.post("/generate-worksheet", async (req, res) => {
+// ✅ /generate route
+app.post("/generate", async (req, res) => {
   const { prompt } = req.body;
 
-  if (!prompt || typeof prompt !== "string") {
-    return res.status(400).json({ error: "Invalid or missing prompt." });
+  if (!prompt) {
+    return res.status(400).json({ error: "Prompt is required" });
   }
 
   try {
-    const result = await generateWithFlash(prompt);
+    // Simulate Gemini API call
+    const result = [
+      { question: "What is 2 + 2?", answer: "4" },
+      { question: "What is the capital of France?", answer: "Paris" }
+    ];
+
     res.json({ result });
   } catch (err) {
-    console.error("❌ Server error:", err);
-    res.status(500).json({ error: "Failed to generate worksheet." });
+    console.error(err);
+    res.status(500).json({ error: "Failed to generate worksheet" });
   }
 });
 
-// ✅ Add this route for Render's root URL
+// Root endpoint for testing
 app.get("/", (req, res) => {
-  res.send("✅ Gemini API Backend is running!");
+  res.send("Backend is running 🚀");
 });
 
+// Start server
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`✅ Gemini backend running at http://localhost:${PORT}`);
+  console.log(`✅ Server running on port ${PORT}`);
 });
